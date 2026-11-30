@@ -166,7 +166,7 @@ a,button,.photo,.entry,.secret,.close-btn,[onclick],input[type="range"],select,.
 </div>
 
 <div class="shell">
-<div class="topbar">MIOKI // PRIVATE WEB DESKTOP <span>— □ <a href="javascript:location.reload()" style="color:#fff;text-decoration:none;cursor:pointer;">×</a></span></div>
+<div class="topbar">MIOKI // PRIVATE WEB DESKTOP <span>— □ <a href="https://2050374994-sys.github.io/mioki.github.io/index.html" style="color:#fff;text-decoration:none;cursor:pointer;">×</a></span></div>
 
 <div class="hero">
     <marquee scrollamount="2" style="color:#fffaf5;font-size:12px;position:absolute;top:6px;left:10px;width:60%;">
@@ -394,7 +394,6 @@ a,button,.photo,.entry,.secret,.close-btn,[onclick],input[type="range"],select,.
 </div>
 </div>
 
-<!-- ★★★ MY DIARY 横跨主内容区（第二列）★★★ -->
 <section class="window long-diary" id="longDiary" style="margin-top:-1px;">
   <div class="window-title">MY DIARY<span>DIARY</span></div>
   <div class="window-body" style="padding:0;overflow:hidden;background-image:url('https://2050374994-sys.github.io/mioki.github.io/images/IMG_2863.jpeg');background-size:cover;background-position:center;position:relative;">
@@ -407,9 +406,9 @@ a,button,.photo,.entry,.secret,.close-btn,[onclick],input[type="range"],select,.
   </div>
 </section>
 
-    </section>  <!-- MY DIARY 结束 -->
+    </section>
   </main>
-</div>  <!-- .desktop 结束 -->
+</div>
 
 <div class="footer" style="background-image:url('https://2050374994-sys.github.io/mioki.github.io/images/IMG_6149.jpeg');background-size:cover;background-position:center;position:relative;text-align:center;padding:14px 20px;border-top:3px double #d989a8;border-bottom:3px double #d989a8;margin:0 10px 0 0px;border-radius:0;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;">
   <img src="https://2050374994-sys.github.io/mioki.github.io/images/wing1.gif" style="height:22px;" alt="wing">
@@ -421,7 +420,7 @@ a,button,.photo,.entry,.secret,.close-btn,[onclick],input[type="range"],select,.
   <img src="https://2050374994-sys.github.io/mioki.github.io/images/wing2.gif" style="height:22px;" alt="wing">
 </div>
   
-</div>  <!-- .desktop 结束 -->
+</div>
 
 <button class="admin-open" id="adminBtn">🖥️ 管理</button>
 <button class="egg-open" id="eggBtn" onclick="openGame()">🐟</button>
@@ -691,7 +690,6 @@ function initSplashMessageDrag(){
   var offsetX = 0, offsetY = 0;
 
   handle.addEventListener('mousedown', function(e){
-    // 点关闭按钮时不拖拽
     if(e.target.tagName === 'SPAN') return;
     dragging = true;
     var rect = box.getBoundingClientRect();
