@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今天干什么 ✦ 草草的决定器</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+
+  :root{
+    --ink:#8a5a6e;
+    --ink-soft:#b895a5;
+    --rose:#d989a8;
+    --rose-dark:#b87a90;
+    --rose-mid:#c48aa0;
+    --rose-line:#e0a8bc;
+    --rose-pale:#fce8f0;
+    --rose-bg:#f9dce8;
+    --cream:#fffaf5;
+    --paper:#fff5e8;
+  }
+
+  body{
+    margin:0;
+    padding:14px 10px 40px;
+    font:13px "Courier New","Microsoft YaHei",monospace;
+    color:var(--ink);
+    background-color:#f5dde8;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(255,255,255,.55) 0 5px, transparent 6px),
+      radial-gradient(circle at 82% 42%, rgba(255,255,255,.45) 0 4px, transparent 5px),
+      radial-gradient(circle at 38% 76%, rgba(255,255,255,.5) 0 5px, transparent 6px),
+      repeating-linear-gradient(45deg, rgba(217,137,168,.08) 0 14px, rgba(255,255,255,.10) 14px 28px);
+    min-height:100vh;
+  }
+
+  body.modal-open{overflow:hidden}
+
+  ::-webkit-scrollbar{width:14px;height:14px}
+  ::-webkit-scrollbar-track{background:#fce8f0;border-left:1px solid #e0c4d0;border-right:1px solid #fff}
+  ::-webkit-scrollbar-thumb{background:#e0a8bc;border:2px outset #f0c8d8}
+  ::-webkit-scrollbar-thumb:hover{background:#d989a8}
+
+  /* ============ 外壳 ============ */
+  .shell{
+    max-width:1080px;
+    margin:0 auto;
+    background:var(--cream);
+    border:3px double var(--rose-dark);
+    box-shadow:6px 6px 0 rgba(160,100,120,.18);
+  }
+
+  .topbar{
+    height:36px;
+    padding:6px 11px;
+    background:var(--rose);
+    color:#fff;
+    border-bottom:2px solid var(--rose-dark);
+    font-weight:bold;
+    font-size:12px;
+    letter-spacing:1px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .topbar .win-btns{letter-spacing:4px;cursor:pointer}
+  .topbar .win-btns a{color:#fff;text-decoration:none;cursor:pointer}
+
+  /* ============ 横幅 ============ */
+  .hero{
+    margin:10px;
+    padding:18px 28px 20px;
+    border:2px dashed var(--rose-line);
+    background:linear-gradient(135deg,#f9dce8,#f5d0de 55%,#fbe4ee);
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+  }
+  .hero-marquee{
+    color:#fffaf5;
+    font-size:12px;
+    letter-spacing:1px;
+    margin-bottom:10px;
+  }
+  .hero h1{
+    margin:0;
+    font:50px Georgia,"Times New Roman",serif;
+    letter-spacing:10px;
+    color:#fff;
+    text-shadow:4px 4px 0 var(--rose);
+  }
+  .hero .tag{
+    display:inline-block;
+    background:var(--cream);
+    border:1px solid var(--rose-line);
+    padding:3px 12px;
+    margin-top:12px;
+    font-size:12px;
+    color:var(--rose-mid);
+  }
+
+  /* ============ 状态栏 ============ */
+  .status{
+    margin:0 10px 10px;
+    padding:6px 9px;
+    background:var(--rose-pale);
+    border:1px dotted var(--rose-line);
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:1px;
+    white-space:nowrap;
+    overflow:hidden;
+  }
+
+  /* ============ 三栏 ============ */
+  .layout{
+    display:grid;
+    grid-template-columns:210px minmax(0,1fr) 210px;
+    grid-template-areas:"left center right";
+    gap:10px;
+    margin:0 10px;
+    align-items:start;
+  }
+  .col-left{grid-area:left}
+  .col-center{grid-area:center}
+  .col-right{grid-area:right}
+
+  /* ============ 面板 ============ */
+  .panel{
+    background:var(--cream);
+    border:2px solid #c995a8;
+    box-shadow:4px 4px 0 rgba(170,110,130,.12), inset 1px 1px 0 #fff;
+    margin-bottom:10px;
+  }
+  .panel:last-child{margin-bottom:0}
+
+  .panel-title{
+    background:var(--rose);
+    color:#fff;
+    padding:5px 8px;
+    font-weight:bold;
+    font-size:12px;
+    letter-spacing:1px;
+    border-bottom:1px solid var(--rose-dark);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .panel-title .t2{letter-spacing:2px;font-size:11px;opacity:.9}
+
+  .panel-body{padding:10px}
+
+  .tiny{font-size:11px;color:var(--ink-soft);text-align:center;margin-top:5px;letter-spacing:1px}
+
+  /* ============ 导航 ============ */
+  .nav a{
+    display:block;
+    padding:5px 9px;
+    border-bottom:1px dotted #e0c4d0;
+    color:var(--rose-mid);
+    text-decoration:underline;
+  }
+  .nav a:last-child{border-bottom:0}
+  .nav a:hover{background:var(--rose-bg);text-decoration:underline}
+
+  /* ============ 今日心情 ============ */
+  .mood-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:2px 2px 0;
+    font-size:21px;
+    line-height:1;
+  }
+  .mood-row span{
+    cursor:pointer;
+    filter:grayscale(1);
+    opacity:.45;
+    transition:.15s;
+    user-select:none;
+    display:inline-block;
+  }
+  .mood-row span:hover{opacity:.85}
+  .mood-row span.on{
+    filter:none;
+    opacity:1;
+    transform:scale(1.28);
+    text-shadow:0 0 6px #f0c8d8;
+  }
+
+  /* ============ 计数器 ============ */
+  .counter{
+    background:#4a2a38;
+    color:#ffb8cc;
+    text-align:center;
+    padding:4px;
+    letter-spacing:4px;
+    font-weight:bold;
+    text-shadow:0 0 4px #ffb8cc;
+    border:1px inset #8a5a6e;
+  }
+
+  /* ============ 贴纸墙 ============ */
+  .sticker-wall{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    padding:4px 0;
+  }
+  .sticker-wall .sticker-source{
+    font-size:22px;
+    cursor:grab;
+    user-select:none;
+    filter:grayscale(0);
+    opacity:1;
+    transition:opacity .2s;
+    display:inline-block;
+    line-height:1;
+  }
+  .sticker-wall .sticker-source.dragged{
+    opacity:.3;
+    filter:grayscale(1);
+    cursor:default;
+  }
+
+  /* 拖出来的浮动贴纸：absolute，贴在页面上，随页面滚动 */
+  .sticker-float{
+    position:absolute;
+    z-index:99999;
+    font-size:26px;
+    cursor:move;
+    user-select:none;
+    line-height:1;
+    filter:drop-shadow(2px 2px 0 rgba(160,100,120,.3));
+    transition:transform .1s;
+  }
+  .sticker-float:active{
+    transform:scale(1.1);
+  }
+
+  /* ============ 比例滑杆 ============ */
+  .ratio-wrap{
+    margin-bottom:14px;
+    text-align:center;
+    padding:8px 4px;
+    background:var(--rose-pale);
+    border:1px dotted var(--rose-line);
+  }
+
+  .ratio-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  .ratio-slider{
+    -webkit-appearance:none;
+    appearance:none;
+    width:190px;
+    height:6px;
+    background:#f5dde8;
+    border:1px inset var(--rose-line);
+    outline:none;
+    cursor:pointer;
+    direction: rtl; /* 反转：左学习多，右娱乐多 */
+  }
+  .ratio-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:14px;
+    height:14px;
+    background:var(--rose);
+    border:2px outset #f0c8d8;
+    cursor:pointer;
+  }
+  .ratio-slider::-moz-range-thumb{
+    width:14px;
+    height:14px;
+    background:var(--rose);
+    border:2px outset #f0c8d8;
+    cursor:pointer;
+    border-radius:0;
+  }
+  .ratio-slider::-moz-range-track{
+    background:#f5dde8;
+    height:6px;
+    border:1px inset var(--rose-line);
+  }
+
+  .ratio-label{
+    margin-top:7px;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:2px;
+    color:var(--rose-mid);
+  }
+
+  /* ============ 主舞台 ============ */
+  .stage{
+    border:2px dashed var(--rose-line);
+    background:repeating-linear-gradient(-45deg,#fce8f0 0 12px,#fffaf5 12px 24px);
+    padding:20px 14px;
+    text-align:center;
+    min-height:180px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .res-icon{
+    font-size:48px;
+    line-height:1;
+    filter:drop-shadow(2px 2px 0 #f0c8d8);
+  }
+  .res-text{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:24px;
+    color:var(--rose);
+    text-shadow:1px 1px 0 #fff, 2px 2px 0 #f5dde8;
+    letter-spacing:1px;
+    min-height:32px;
+    word-break:break-all;
+  }
+
+  .res-tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:3px;
+    padding:2px 12px;
+    border:1px solid var(--rose-line);
+    background:var(--cream);
+    color:var(--rose-mid);
+    visibility:hidden;
+  }
+  .res-tag.study{background:#e8f4f0;color:#5a8a78;border-color:#a8ccbe}
+  .res-tag.play{background:#fdf0e0;color:#a57a4a;border-color:#e0c8a0}
+
+  .res-link{
+    display:none;
+    margin-top:6px;
+    padding:6px 18px;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px;
+    color:#fff;
+    background:var(--rose);
+    border:2px outset #f0c8d8;
+    text-decoration:none;
+    cursor:pointer;
+  }
+  .res-link:hover{background:#e09ab4}
+  .res-link:active{border-style:inset}
+  .res-link.show{display:inline-block}
+
+  @keyframes shakeit{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(-3px,2px)}
+    50%{transform:translate(3px,-2px)}
+    75%{transform:translate(-2px,-2px)}
+    100%{transform:translate(0,0)}
+  }
+  .shake{animation:shakeit .08s linear infinite}
+
+  @keyframes popit{
+    0%{transform:scale(1)}
+    40%{transform:scale(1.06) rotate(-1deg)}
+    70%{transform:scale(.98) rotate(.5deg)}
+    100%{transform:scale(1)}
+  }
+  .pop{animation:popit .55s ease-out}
+
+  @keyframes blink{50%{opacity:.25}}
+  .blink{animation:blink 1.4s steps(1) infinite}
+
+  /* ============ 按钮 ============ */
+  .btn{
+    font-family:inherit;
+    font-size:15px;
+    font-weight:bold;
+    letter-spacing:2px;
+    padding:10px 26px;
+    color:#fff;
+    background:linear-gradient(#e8a8c0,var(--rose));
+    border:2px outset #f0c8d8;
+    box-shadow:3px 3px 0 rgba(160,100,120,.2);
+    cursor:pointer;
+    user-select:none;
+  }
+  .btn:hover:not(:disabled){background:linear-gradient(#f0b8cc,#e09ab4)}
+  .btn:active:not(:disabled){border-style:inset;transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(160,100,120,.2)}
+  .btn:disabled{
+    cursor:not-allowed;
+    opacity:.55;
+    background:#e6d6de;
+    color:#fffaf5;
+    border-color:#f0e0e8;
+    box-shadow:none;
+  }
+
+  .btn-sub{
+    font-family:inherit;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px;
+    padding:5px 14px;
+    color:var(--ink);
+    background:var(--rose-pale);
+    border:2px outset #e0c4d0;
+    cursor:pointer;
+  }
+  .btn-sub:hover{background:var(--rose-bg)}
+  .btn-sub:active{border-style:inset}
+
+  .roll-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-top:16px;
+    flex-wrap:wrap;
+    position:relative;
+  }
+  .roll-row .btn{min-width:160px}
+  .roll-row .btn-sub{flex-shrink:0}
+
+  .chances{
+    margin-top:10px;
+    text-align:center;
+    font-size:12px;
+    letter-spacing:1px;
+    color:var(--ink-soft);
+  }
+  .chances b{
+    color:var(--rose);
+    font-size:15px;
+    letter-spacing:0;
+  }
+  .chances.used b{color:#c0607a}
+
+  /* ============ 历史 ============ */
+  .hist{
+    list-style:none;
+    margin:0;
+    padding:0;
+    font-size:12px;
+  }
+  .hist li{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 2px;
+    border-bottom:1px dotted #e0a8bc;
+  }
+  .hist li:last-child{border-bottom:0}
+  .hi-icon{font-size:14px}
+  .hi-text{flex:1;color:var(--ink)}
+  .hi-tag{
+    font-size:10px;
+    padding:0 5px;
+    border:1px solid var(--rose-line);
+    background:var(--cream);
+    color:var(--rose-mid);
+  }
+  .hist-empty{color:var(--ink-soft);font-size:12px;text-align:center;padding:6px 0;border-bottom:0!important}
+
+  /* ============ 右栏组件 ============ */
+  .clock{
+    font-family:"Courier New",monospace;
+    font-size:20px;
+    font-weight:bold;
+    letter-spacing:2px;
+    text-align:center;
+    color:#ffb8cc;
+    background:#4a2a38;
+    padding:6px;
+    border:1px inset #8a5a6e;
+    text-shadow:0 0 4px #ffb8cc;
+  }
+
+  .fortune{
+    font-size:12px;
+    text-align:center;
+    color:var(--ink);
+    line-height:1.8;
+  }
+  .fortune .stars{
+    color:#e0a040;
+    font-size:14px;
+    letter-spacing:2px;
+  }
+
+  .construction{
+    text-align:center;
+    font-size:11px;
+    color:var(--rose-mid);
+    background:repeating-linear-gradient(45deg,#f9dce8 0 10px,#fce8f0 10px 20px);
+    border:2px solid var(--rose-line);
+    padding:3px;
+  }
+  .construction span{
+    display:block;
+    background:var(--cream);
+    padding:6px 4px;
+    letter-spacing:1px;
+  }
+
+  .mini-list{
+    font-size:12px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .mini-list li{padding:3px 0;color:var(--ink)}
+  .mini-list li::before{content:"♡ ";color:var(--rose)}
+
+  /* ============ 页脚 ============ */
+  .footer{
+    margin:10px;
+    padding:12px;
+    text-align:center;
+    font-size:12px;
+    color:var(--ink);
+    background:var(--rose-pale);
+    border-top:3px double var(--rose-line);
+    border-bottom:3px double var(--rose-line);
+    line-height:1.9;
+    letter-spacing:1px;
+  }
+  .footer .hearts{
+    font-size:13px;
+    letter-spacing:5px;
+    color:var(--rose);
+  }
+
+  /* ============ 弹窗 ============ */
+  .modal-mask{
+    position:fixed;
+    inset:0;
+    z-index:100000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    background:rgba(100,60,75,.65);
+  }
+  .modal-mask.show{display:flex}
+
+  .modal{
+    width:min(380px,100%);
+    background:var(--cream);
+    border:3px double var(--rose-dark);
+    box-shadow:8px 8px 0 rgba(60,30,40,.2);
+    animation:popit .28s ease-out;
+  }
+
+  .modal-title{
+    background:var(--rose);
+    color:#fff;
+    padding:7px 9px;
+    font-weight:bold;
+    font-size:12px;
+    letter-spacing:1px;
+    border-bottom:1px solid var(--rose-dark);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .modal-title .close{
+    cursor:pointer;
+    font-size:13px;
+    line-height:1;
+    padding:0 4px;
+  }
+  .modal-title .close:hover{color:#fff200}
+
+  .modal-body{
+    padding:20px 18px 8px;
+    text-align:center;
+    font-size:13px;
+    line-height:1.9;
+  }
+
+  .modal-body .q{
+    font:16px Georgia,serif;
+    color:var(--rose);
+    margin-bottom:8px;
+    letter-spacing:1px;
+  }
+  .modal-body .sub{
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .modal-body .sub b{color:var(--rose)}
+
+  .modal-foot{
+    padding:12px 18px 18px;
+    text-align:center;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .modal-foot .btn{font-size:13px;padding:8px 22px}
+
+  .modal.wide{width:min(680px,100%)}
+  .modal.wide .modal-body{text-align:left;padding:14px}
+  .modal.wide .modal-foot{
+    background:repeating-linear-gradient(45deg,#fce8f0 0 10px,#f9dce8 10px 20px);
+    border-top:2px solid var(--rose-line);
+  }
+
+  /* ============ 人体部位弹窗 ============ */
+  .body-part-display{
+    font-family:Georgia,serif;
+    font-size:28px;
+    color:var(--rose);
+    min-height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    letter-spacing:4px;
+    margin:10px 0;
+    text-shadow:1px 1px 0 #fff, 2px 2px 0 #f5dde8;
+  }
+
+  .body-link{
+    display:none;
+    margin-top:8px;
+    font-size:12px;
+    color:var(--rose);
+    text-decoration:underline;
+    cursor:pointer;
+    font-family:"Courier New",monospace;
+  }
+  .body-link.show{display:inline-block}
+  .body-link:hover{color:var(--rose-dark)}
+
+  /* ============ 清单编辑 ============ */
+  .lists{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  @media (max-width:620px){
+    .lists{grid-template-columns:1fr}
+  }
+
+  .list-card{
+    border:2px dotted var(--rose-dark);
+    background:#fffaf8;
+    padding:10px;
+  }
+  .list-card h3{
+    margin:0 0 8px;
+    text-align:center;
+    color:var(--rose-dark);
+    font-size:14px;
+    letter-spacing:1px;
+    font-weight:bold;
+  }
+  .list-card ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+    max-height:220px;
+    overflow:auto;
+  }
+  .list-card li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    margin-bottom:6px;
+    padding:4px 8px;
+    font-size:12px;
+    color:var(--ink);
+    background:#fff;
+    border:1px solid var(--rose-line);
+  }
+  .list-card li.empty{
+    justify-content:center;
+    font-size:12px;
+    color:var(--ink-soft);
+    border-style:dashed;
+  }
+  .list-card li .del{
+    flex-shrink:0;
+    cursor:pointer;
+    font-weight:bold;
+    color:var(--rose);
+  }
+  .list-card li .del:hover{color:#c0607a}
+
+  .add-row{
+    display:flex;
+    gap:6px;
+    margin-top:8px;
+  }
+  .add-row input{
+    flex:1;
+    min-width:0;
+    padding:5px 8px;
+    font-family:inherit;
+    font-size:12px;
+    color:var(--ink);
+    background:#fff;
+    border:1px solid var(--rose-line);
+  }
+  .add-row button{
+    padding:4px 12px;
+    font-family:inherit;
+    font-size:14px;
+    color:#fff;
+    background:var(--rose);
+    border:2px outset #f0c8d8;
+    cursor:pointer;
+  }
+  .add-row button:active{border-style:inset}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:900px){
+    .layout{
+      grid-template-columns:1fr;
+      grid-template-areas:"center" "left" "right";
+    }
+    .hero h1{font-size:32px;letter-spacing:4px}
+    .res-text{font-size:20px}
+    .status{white-space:normal}
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 顶栏 ============ -->
+  <div class="topbar">
+    <span>今天干什么 // 草草的决定器</span>
+    <span class="win-btns">— □ <a href="https://2050374994-sys.github.io/mioki.github.io/index.html#album" target="_blank" rel="noopener">×</a></span>
+  </div>
+
+  <!-- ============ 横幅 ============ -->
+  <div class="hero">
+    <marquee class="hero-marquee" scrollamount="2" behavior="scroll">
+      ✦ 欢迎来到草草的决定器 ✦ 本站最后更新：2026.08.27 ✦ 决定不了的时候，就交给骰子吧 ✦ 随便逛逛，不用着急 ✦
+    </marquee>
+    <h1>今天干什么</h1>
+    <div class="tag">welcome to my little decision maker</div>
+  </div>
+
+  <!-- ============ 状态栏 ============ -->
+  <div class="status">
+    ✦ 一个帮你决定接下来做什么的小工具 ✦ 学习累了就玩一会儿，玩久了记得回来看看书 ✦
+  </div>
+
+  <!-- ============ 三栏 ============ -->
+  <div class="layout">
+
+    <!-- ---------- 左栏 ---------- -->
+    <aside class="col-left">
+
+      <div class="panel">
+        <div class="panel-title"><span>🧭 站内导航</span><span class="t2">MENU</span></div>
+        <div class="nav">
+          <a href="https://2050374994-sys.github.io/mioki.github.io/index.html" target="_blank" rel="noopener">草草的窝</a>
+          <a href="https://miokiiii.atabook.org/" target="_blank" rel="noopener">留言板</a>
+        </div>
+      </div>
+
+      <!-- 今日心情 -->
+      <div class="panel">
+        <div class="panel-title"><span>🌷 今日心情</span><span class="t2">MOOD</span></div>
+        <div class="panel-body">
+          <div class="mood-row" id="moodRow">
+            <span data-mood="😆">😆</span>
+            <span data-mood="🥰">🥰</span>
+            <span data-mood="😴">😴</span>
+            <span data-mood="😤">😤</span>
+            <span data-mood="🥺">🥺</span>
+          </div>
+          <div class="tiny">点击换个心情～</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>👀 访客计数</span><span class="t2">VISITOR</span></div>
+        <div class="panel-body">
+          <div class="counter" id="visitor">0088642</div>
+          <div class="tiny">你已经是第 N 位迷路的人</div>
+        </div>
+      </div>
+
+      <!-- 贴纸墙 -->
+      <div class="panel">
+        <div class="panel-title"><span>✨ 贴纸墙</span><span class="t2">STICKERS</span></div>
+        <div class="panel-body">
+          <div class="sticker-wall" id="stickerWall">
+            <span class="sticker-source" data-emoji="🌸" data-id="sakura">🌸</span>
+            <span class="sticker-source" data-emoji="🍓" data-id="strawberry">🍓</span>
+            <span class="sticker-source" data-emoji="🎀" data-id="ribbon">🎀</span>
+            <span class="sticker-source" data-emoji="🧸" data-id="bear">🧸</span>
+            <span class="sticker-source" data-emoji="☕" data-id="coffee">☕</span>
+            <span class="sticker-source" data-emoji="🌈" data-id="rainbow">🌈</span>
+            <span class="sticker-source" data-emoji="💖" data-id="heart">💖</span>
+            <span class="sticker-source" data-emoji="🦋" data-id="butterfly">🦋</span>
+          </div>
+          <div class="tiny" style="margin-top:8px">拖出贴纸随意放置，双击贴纸可收回</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ---------- 中栏 ---------- -->
+    <main class="col-center">
+
+      <div class="panel">
+        <div class="panel-title"><span>🎲 命运决定区</span><span class="t2">FORTUNE</span></div>
+        <div class="panel-body">
+
+          <!-- 学习 / 娱乐比例滑杆（左边学习多，右边娱乐多） -->
+          <div class="ratio-wrap">
+            <div class="ratio-row">
+              <span>学习</span>
+              <input type="range" class="ratio-slider" id="ratio" min="0" max="100" value="50">
+              <span>娱乐</span>
+            </div>
+            <div class="ratio-label" id="ratioLabel">50 : 50</div>
+          </div>
+
+          <div class="stage" id="slot">
+            <div class="res-icon" id="res-icon">🎲</div>
+            <div class="res-text" id="res-text">点击下面的按钮开始</div>
+            <div class="res-tag" id="res-tag">学习</div>
+            <a class="res-link" id="res-link" href="#" target="_blank" rel="noopener">🔗 点击前往</a>
+          </div>
+
+          <div class="roll-row">
+            <button class="btn" id="roll-btn">🎲 帮我决定！</button>
+            <button class="btn-sub" id="done-btn">✓ 已完成</button>
+          </div>
+
+          <div class="chances" id="chances">剩余抽取次数：<b id="chance-num">3</b> 次</div>
+
+          <div style="text-align:center;margin-top:12px">
+            <button class="btn-sub" id="edit-btn">✎ 编辑我的清单</button>
+          </div>
+
+          <div class="tiny" style="margin-top:8px">按空格键也可以抽取哦 ٩(๑&gt;◡&lt;๑)۶</div>
+
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>📜 最近抽到的</span><span class="t2">HISTORY</span></div>
+        <div class="panel-body">
+          <ul class="hist" id="history">
+            <li class="hist-empty">还没有记录，快去抽一发吧～</li>
+          </ul>
+          <div class="tiny" style="border-top:1px dotted #e0a8bc;padding-top:6px;margin-top:4px">
+            学习 <b id="stat-study">0</b> 次 ｜ 娱乐 <b id="stat-play">0</b> 次
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ---------- 右栏 ---------- -->
+    <aside class="col-right">
+
+      <div class="panel">
+        <div class="panel-title"><span>⏰ 现在时刻</span></div>
+        <div class="panel-body">
+          <div class="clock" id="clock">00:00:00</div>
+          <div class="tiny" id="dateline">2024年1月1日</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>🔮 今日运势</span></div>
+        <div class="panel-body">
+          <div class="fortune" id="fortune">
+            <div class="stars" id="fortune-stars">★★★★☆</div>
+            <div id="fortune-text">适合做点小事，别太勉强自己。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>🚧 公告</span></div>
+        <div class="panel-body">
+          <div class="construction">
+            <span>本站正在<br><b class="blink">永远施工中</b><br>敬请期待</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>💗 小贴士</span></div>
+        <div class="panel-body">
+          <ul class="mini-list">
+            <li>先做 5 分钟再说</li>
+            <li>喝水比刷手机有用</li>
+            <li>累了就真的去休息</li>
+            <li>决定不了就交给骰子</li>
+          </ul>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- ============ 页脚 ============ -->
+  <div class="footer">
+    <div class="hearts">♡ ♡ ♡ ♡ ♡</div>
+    <div>本页面由 <b>草草</b> 用爱发电制作 · 未经许可请勿转载</div>
+    <div>Copyright © 1998 - 2026 草草的决定器 · All Rights Reserved</div>
+    <div class="hearts">♡ ♡ ♡ ♡ ♡</div>
+  </div>
+
+</div>
+
+<!-- ============ 人体部位抽选弹窗 ============ -->
+<div class="modal-mask" id="bodyMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="人体部位抽选">
+    <div class="modal-title">
+      <span>✦ 人体部位抽选</span>
+      <span class="close" id="bodyClose">✕</span>
+    </div>
+    <div class="modal-body">
+      <div class="q">抽到了“学习人体课”</div>
+      <div class="sub">按下面的按钮抽一个部位，或者暂时不学</div>
+      <div class="body-part-display" id="bodyPartDisplay">？</div>
+      <a class="body-link" id="bodyLink" href="#" target="_blank" rel="noopener">🔗 点击前往学习</a>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" id="bodyDrawBtn">🎲 抽一个部位</button>
+      <button class="btn-sub" id="bodySkipBtn">暂时不学</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 清单编辑弹窗 ============ -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-label="编辑我的清单">
+    <div class="modal-title">
+      <span>✎ 编辑我的清单</span>
+      <span class="close" id="modalClose">✕</span>
+    </div>
+    <div class="modal-body">
+      <div class="lists">
+        <div class="list-card">
+          <h3>学习事项</h3>
+          <ul id="studyEditList"></ul>
+          <div class="add-row">
+            <input type="text" id="studyNew" placeholder="加一条学习任务…">
+            <button id="studyNewBtn" type="button">＋</button>
+          </div>
+        </div>
+        <div class="list-card">
+          <h3>娱乐事项</h3>
+          <ul id="funEditList"></ul>
+          <div class="add-row">
+            <input type="text" id="funNew" placeholder="加一条娱乐项目…">
+            <button id="funNewBtn" type="button">＋</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" id="modalDone" type="button">完成</button>
+      <button class="btn-sub" id="modalReset" type="button">恢复默认</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ============================================================
+     数据
+     ============================================================ */
+  var DEFAULT_STATE = {
+    study: [
+      { text: "备考初级会计" },
+      { text: "学习人体课", special: "body" },
+      { text: "画一张速写", link: "https://search.bilibili.com/all?keyword=%E9%80%9F%E5%86%99&from_source=web_search&spm_id_from=333.1007&search_source=5" },
+      { text: "背 20 个单词" },
+      { text: "做六级试题" },
+      { text: "看名著" }
+    ],
+    fun: [
+      { text: "看番剧", link: "https://www.bilibili.com/" },
+      { text: "玩 Switch 游戏" },
+      { text: "玩手机游戏" },
+      { text: "玩电脑游戏" },
+      { text: "画画" },
+      { text: "看 B 站", link: "https://www.bilibili.com/" },
+      { text: "看抖音", link: "https://www.douyin.com/" },
+      { text: "看小说" }
+    ]
+  };
+
+  var BODY_PARTS = [
+    { name: "头部", link: "https://search.bilibili.com/all?keyword=%E5%A4%B4%E9%83%A8&from_source=web_search&spm_id_from=333.1007&search_source=5" },
+    { name: "躯干", link: "https://search.bilibili.com/all?keyword=%E8%BA%AF%E5%B9%B2&from_source=web_search&spm_id_from=333.1007&search_source=5" },
+    { name: "手部", link: "https://search.bilibili.com/all?keyword=%E6%89%8B%E9%83%A8&from_source=web_search&spm_id_from=333.1007&search_source=5" },
+    { name: "腿部", link: "https://search.bilibili.com/all?keyword=%E8%85%BF%E9%83%A8%E8%82%8C%E8%82%89%E7%94%BB%E6%B3%95&from_source=web_search&spm_id_from=333.1007&search_source=5" }
+  ];
+
+  var STUDY_ICONS = ["📖","✍️","🔤","📝","✏️","🎧","🧠","🗂️","📅","🖋️","🎬","💻","🔍","📐","📚","🎓","🧮","📊"];
+  var PLAY_ICONS  = ["📺","🎮","🎵","🍪","🚶","🎨","😴","💬","🐱","☕","🕹️","🛁","📱","🌸","🎬","🍰","🧸","🌈"];
+
+  var state = {
+    study: DEFAULT_STATE.study.map(function(o){ return Object.assign({}, o); }),
+    fun: DEFAULT_STATE.fun.map(function(o){ return Object.assign({}, o); }),
+    ratio: 50
+  };
+
+  var MAX_DRAWS = 3;
+  var drawsUsed = 0;
+  var pastTexts = [];
+  var stats = { study: 0, play: 0 };
+  var rolling = false;
+  var hasHistory = false;
+
+  /* ============================================================
+     元素
+     ============================================================ */
+  var slot = $("slot"),
+      iconEl = $("res-icon"),
+      textEl = $("res-text"),
+      tagEl = $("res-tag"),
+      linkEl = $("res-link"),
+      btn = $("roll-btn"),
+      doneBtn = $("done-btn"),
+      chanceNum = $("chance-num"),
+      chancesBox = $("chances"),
+      histList = $("history"),
+      statStudy = $("stat-study"),
+      statPlay = $("stat-play"),
+      clockEl = $("clock"),
+      dateEl = $("dateline"),
+      visitorEl = $("visitor"),
+      ratioEl = $("ratio"),
+      ratioLabel = $("ratioLabel"),
+      moodRow = $("moodRow"),
+      modalMask = $("modalMask"),
+      studyEditList = $("studyEditList"),
+      funEditList = $("funEditList"),
+      bodyMask = $("bodyMask"),
+      bodyPartDisplay = $("bodyPartDisplay"),
+      bodyDrawBtn = $("bodyDrawBtn"),
+      bodySkipBtn = $("bodySkipBtn"),
+      bodyClose = $("bodyClose"),
+      bodyLink = $("bodyLink");
+
+  /* ============================================================
+     展示结果
+     ============================================================ */
+  function show(item) {
+    iconEl.textContent = item.icon || "🎲";
+    textEl.textContent = item.text;
+    tagEl.textContent = item.type === "study" ? "学 习" : "娱 乐";
+    tagEl.className = "res-tag " + (item.type === "study" ? "study" : "play");
+    tagEl.style.visibility = "visible";
+
+    if (item.link) {
+      linkEl.href = item.link;
+      linkEl.classList.add("show");
+    } else {
+      linkEl.href = "#";
+      linkEl.classList.remove("show");
+    }
+  }
+
+  function randomOf(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  /* ============================================================
+     比例滑杆（左边学习多，右边娱乐多；点击中间恢复50:50）
+     ============================================================ */
+  function updateRatioUI() {
+    ratioLabel.textContent = state.ratio + " : " + (100 - state.ratio);
+    ratioEl.value = state.ratio;
+  }
+
+  ratioEl.addEventListener("input", function () {
+    state.ratio = Number(ratioEl.value);
+    updateRatioUI();
+  });
+
+  ratioEl.addEventListener("click", function (e) {
+    var rect = ratioEl.getBoundingClientRect();
+    var clickX = e.clientX - rect.left;
+    var ratio = clickX / rect.width;
+    if (ratio >= 0.4 && ratio <= 0.6) {
+      state.ratio = 50;
+      updateRatioUI();
+    }
+  });
+
+  /* ============================================================
+     抽取次数 UI
+     ============================================================ */
+  function updateChanceUI() {
+    var left = MAX_DRAWS - drawsUsed;
+    chanceNum.textContent = left;
+    chancesBox.classList.toggle("used", left <= 0);
+
+    if (left <= 0) {
+      btn.disabled = true;
+      btn.textContent = "抽取次数已用完";
+    } else if (!rolling) {
+      btn.disabled = false;
+      btn.textContent = drawsUsed === 0 ? "🎲 帮我决定！" : "🎲 再抽一次";
+    }
+  }
+
+  /* ============================================================
+     抽取
+     ============================================================ */
+  function doRoll() {
+    if (rolling || drawsUsed >= MAX_DRAWS) return;
+
+    if (state.study.length === 0 && state.fun.length === 0) {
+      iconEl.textContent = "🫥";
+      textEl.textContent = "清单空空如也，先加点内容吧～";
+      tagEl.style.visibility = "hidden";
+      linkEl.classList.remove("show");
+      return;
+    }
+
+    rolling = true;
+    btn.disabled = true;
+    btn.textContent = "✦ 命运转动中 ✦";
+
+    var isStudy = Math.random() * 100 < state.ratio;
+    if (state.study.length === 0) isStudy = false;
+    else if (state.fun.length === 0) isStudy = true;
+
+    var pool = isStudy ? state.study : state.fun;
+    var icons = isStudy ? STUDY_ICONS : PLAY_ICONS;
+    var type = isStudy ? "study" : "play";
+
+    function makeItem() {
+      var base = randomOf(pool);
+      return {
+        icon: randomOf(icons),
+        text: base.text,
+        type: type,
+        link: base.link,
+        special: base.special
+      };
+    }
+
+    var start = performance.now();
+    var duration = 1500;
+    var finished = false;
+
+    function tick() {
+      var elapsed = performance.now() - start;
+
+      var tmp = makeItem();
+      iconEl.textContent = tmp.icon;
+      textEl.textContent = tmp.text;
+      tagEl.textContent = tmp.type === "study" ? "学 习" : "娱 乐";
+      tagEl.className = "res-tag " + (tmp.type === "study" ? "study" : "play");
+      tagEl.style.visibility = "visible";
+      linkEl.classList.remove("show");
+
+      slot.classList.remove("shake");
+      void slot.offsetWidth;
+      slot.classList.add("shake");
+
+      if (elapsed >= duration) {
+        if (!finished) { finished = true; finish(); }
+        return;
+      }
+
+      var p = elapsed / duration;
+      setTimeout(tick, 40 + Math.pow(p, 3) * 250);
+    }
+
+    function finish() {
+      var item = makeItem();
+
+      var retry = 0;
+      while (pastTexts.indexOf(item.text) !== -1 && retry < 50) {
+        item = makeItem();
+        retry++;
+      }
+
+      rolling = false;
+      slot.classList.remove("shake");
+      slot.classList.add("pop");
+      setTimeout(function () { slot.classList.remove("pop"); }, 620);
+
+      drawsUsed++;
+      updateChanceUI();
+
+      if (item.special === "body") {
+        show(item);
+        pastTexts.push(item.text);
+        openBodyModal();
+        return;
+      }
+
+      pastTexts.push(item.text);
+      show(item);
+
+      stats[item.type]++;
+      statStudy.textContent = stats.study;
+      statPlay.textContent = stats.play;
+
+      addHistory(item);
+    }
+
+    tick();
+  }
+
+  btn.addEventListener("click", doRoll);
+
+  /* ============================================================
+     人体部位弹窗
+     ============================================================ */
+  function openBodyModal() {
+    bodyPartDisplay.textContent = "？";
+    bodyDrawBtn.disabled = false;
+    bodyDrawBtn.textContent = "🎲 抽一个部位";
+    bodySkipBtn.disabled = false;
+    bodySkipBtn.textContent = "暂时不学";
+    bodyLink.classList.remove("show");
+    bodyLink.href = "#";
+    bodyMask.classList.add("show");
+    document.body.classList.add("modal-open");
+  }
+
+  function closeBodyModal() {
+    bodyMask.classList.remove("show");
+    document.body.classList.remove("modal-open");
+  }
+
+  bodyDrawBtn.addEventListener("click", function () {
+    bodyDrawBtn.disabled = true;
+    bodySkipBtn.disabled = true;
+    bodyDrawBtn.textContent = "✦ 抽选中 ✦";
+
+    var start = performance.now();
+    var duration = 1200;
+    var finished = false;
+
+    function tick() {
+      var elapsed = performance.now() - start;
+      bodyPartDisplay.textContent = randomOf(BODY_PARTS).name;
+
+      if (elapsed >= duration) {
+        if (!finished) { finished = true; finish(); }
+        return;
+      }
+
+      var p = elapsed / duration;
+      setTimeout(tick, 40 + Math.pow(p, 3) * 200);
+    }
+
+    function finish() {
+      var part = randomOf(BODY_PARTS);
+      bodyPartDisplay.textContent = part.name;
+
+      if (part.link) {
+        bodyLink.href = part.link;
+        bodyLink.classList.add("show");
+      } else {
+        bodyLink.classList.remove("show");
+      }
+
+      bodyDrawBtn.textContent = "✓ 确定";
+      bodyDrawBtn.disabled = false;
+      bodySkipBtn.textContent = "关闭";
+      bodySkipBtn.disabled = false;
+
+      bodyDrawBtn.onclick = function () {
+        closeBodyModal();
+        bodyDrawBtn.onclick = null;
+        bodyDrawBtn.textContent = "🎲 抽一个部位";
+        bodySkipBtn.textContent = "暂时不学";
+
+        iconEl.textContent = "🧍";
+        textEl.textContent = "学习人体课 · " + part.name;
+        tagEl.textContent = "学 习";
+        tagEl.className = "res-tag study";
+        tagEl.style.visibility = "visible";
+
+        if (part.link) {
+          linkEl.href = part.link;
+          linkEl.classList.add("show");
+        } else {
+          linkEl.classList.remove("show");
+        }
+
+        addHistory({ icon: "🧍", text: "人体课 · " + part.name, type: "study" });
+        stats.study++;
+        statStudy.textContent = stats.study;
+      };
+    }
+
+    tick();
+  });
+
+  bodySkipBtn.addEventListener("click", function () {
+    closeBodyModal();
+    bodyDrawBtn.onclick = null;
+    bodyDrawBtn.textContent = "🎲 抽一个部位";
+    bodySkipBtn.textContent = "暂时不学";
+    bodyDrawBtn.disabled = false;
+    bodySkipBtn.disabled = false;
+
+    if (drawsUsed < MAX_DRAWS) {
+      setTimeout(function () {
+        doRoll();
+      }, 300);
+    }
+  });
+
+  bodyClose.addEventListener("click", function () {
+    bodySkipBtn.click();
+  });
+
+  /* ============================================================
+     已完成按钮
+     ============================================================ */
+  doneBtn.addEventListener("click", function () {
+    if (rolling) return;
+
+    drawsUsed = 0;
+    pastTexts = [];
+    updateChanceUI();
+    btn.disabled = false;
+    btn.textContent = "🎲 帮我决定！";
+
+    iconEl.textContent = "🎲";
+    textEl.textContent = "点击下面的按钮开始";
+    tagEl.style.visibility = "hidden";
+    linkEl.classList.remove("show");
+
+    closeBodyModal();
+  });
+
+  /* ============================================================
+     历史记录
+     ============================================================ */
+  function addHistory(item) {
+    if (!hasHistory) {
+      histList.innerHTML = "";
+      hasHistory = true;
+    }
+
+    var li = document.createElement("li");
+    var tagText = item.type === "study" ? "学" : "娱";
+
+    li.innerHTML =
+      '<span class="hi-icon">' + (item.icon || "🎲") + '</span>' +
+      '<span class="hi-text">' + item.text + '</span>' +
+      '<span class="hi-tag">' + tagText + '</span>';
+
+    histList.insertBefore(li, histList.firstChild);
+
+    while (histList.children.length > 5) {
+      histList.removeChild(histList.lastChild);
+    }
+  }
+
+  /* ============================================================
+     贴纸墙拖拽（贴在页面上，随页面滚动，放下后仍可拖动）
+     ============================================================ */
+  var stickerWall = $("stickerWall");
+
+  function makeDraggable(el, onDblClick) {
+    var offsetX = 0, offsetY = 0;
+    var dragging = false;
+
+    el.addEventListener("mousedown", function (e) {
+      e.preventDefault();
+      dragging = true;
+      var rect = el.getBoundingClientRect();
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+
+      function onMove(ev) {
+        if (!dragging) return;
+        el.style.left = (ev.clientX + window.scrollX - offsetX) + "px";
+        el.style.top = (ev.clientY + window.scrollY - offsetY) + "px";
+      }
+
+      function onUp() {
+        dragging = false;
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onUp);
+      }
+
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", onUp);
+    });
+
+    if (onDblClick) {
+      el.addEventListener("dblclick", onDblClick);
+    }
+  }
+
+  function initStickers() {
+    var sources = stickerWall.querySelectorAll(".sticker-source");
+
+    Array.prototype.forEach.call(sources, function (src) {
+      src.addEventListener("mousedown", function (e) {
+        e.preventDefault();
+        if (src.classList.contains("dragged")) return;
+
+        var emoji = src.getAttribute("data-emoji");
+        var rect = src.getBoundingClientRect();
+
+        var floatEl = document.createElement("span");
+        floatEl.className = "sticker-float";
+        floatEl.textContent = emoji;
+        floatEl.style.left = (rect.left + window.scrollX) + "px";
+        floatEl.style.top = (rect.top + window.scrollY) + "px";
+        floatEl.setAttribute("data-origin-id", src.getAttribute("data-id"));
+        document.body.appendChild(floatEl);
+
+        src.classList.add("dragged");
+
+        makeDraggable(floatEl, function () {
+          var originId = floatEl.getAttribute("data-origin-id");
+          var originSrc = stickerWall.querySelector('.sticker-source[data-id="' + originId + '"]');
+          if (originSrc) originSrc.classList.remove("dragged");
+          floatEl.remove();
+        });
+
+        // 立即开始第一次拖动
+        var offsetX = e.clientX - rect.left;
+        var offsetY = e.clientY - rect.top;
+
+        function onMove(ev) {
+          floatEl.style.left = (ev.clientX + window.scrollX - offsetX) + "px";
+          floatEl.style.top = (ev.clientY + window.scrollY - offsetY) + "px";
+        }
+        function onUp() {
+          document.removeEventListener("mousemove", onMove);
+          document.removeEventListener("mouseup", onUp);
+        }
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("mouseup", onUp);
+      });
+    });
+  }
+
+  /* ============================================================
+     清单编辑
+     ============================================================ */
+  function renderEditList(ul, arr) {
+    ul.innerHTML = "";
+
+    if (arr.length === 0) {
+      var empty = document.createElement("li");
+      empty.className = "empty";
+      empty.textContent = "（空空的，加一条吧）";
+      ul.appendChild(empty);
+      return;
+    }
+
+    arr.forEach(function (obj, i) {
+      var li = document.createElement("li");
+
+      var span = document.createElement("span");
+      span.textContent = obj.text;
+
+      var del = document.createElement("span");
+      del.className = "del";
+      del.textContent = "✕";
+      del.title = "删除这一条";
+      del.addEventListener("click", function () {
+        arr.splice(i, 1);
+        renderEditLists();
+      });
+
+      li.appendChild(span);
+      li.appendChild(del);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderEditLists() {
+    renderEditList(studyEditList, state.study);
+    renderEditList(funEditList, state.fun);
+  }
+
+  function openModal() {
+    renderEditLists();
+    modalMask.classList.add("show");
+    document.body.classList.add("modal-open");
+  }
+
+  function closeModal() {
+    modalMask.classList.remove("show");
+    document.body.classList.remove("modal-open");
+  }
+
+  $("edit-btn").addEventListener("click", openModal);
+  $("modalClose").addEventListener("click", closeModal);
+  $("modalDone").addEventListener("click", closeModal);
+  modalMask.addEventListener("click", function (e) {
+    if (e.target === modalMask) closeModal();
+  });
+
+  $("modalReset").addEventListener("click", function () {
+    state.study = DEFAULT_STATE.study.map(function(o){ return Object.assign({}, o); });
+    state.fun = DEFAULT_STATE.fun.map(function(o){ return Object.assign({}, o); });
+    renderEditLists();
+  });
+
+  function addNew(inputId, arr) {
+    var input = $(inputId);
+    var v = input.value.trim();
+    if (!v) return;
+    arr.push({ text: v });
+    input.value = "";
+    renderEditLists();
+  }
+
+  $("studyNewBtn").addEventListener("click", function () { addNew("studyNew", state.study); });
+  $("funNewBtn").addEventListener("click", function () { addNew("funNew", state.fun); });
+
+  $("studyNew").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("studyNewBtn").click(); }
+  });
+  $("funNew").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("funNewBtn").click(); }
+  });
+
+  /* ============================================================
+     今日心情
+     ============================================================ */
+  var moodSpans = moodRow.querySelectorAll("span");
+
+  Array.prototype.forEach.call(moodSpans, function (s) {
+    s.addEventListener("click", function () {
+      Array.prototype.forEach.call(moodSpans, function (x) {
+        x.classList.remove("on");
+      });
+      s.classList.add("on");
+    });
+  });
+
+  /* ============================================================
+     时钟
+     ============================================================ */
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+  function tickClock() {
+    var d = new Date();
+    clockEl.textContent =
+      pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+    dateEl.textContent =
+      d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  /* ============================================================
+     访客计数
+     ============================================================ */
+  var visitorCount = 88642;
+  function pad7(n) { return String(n).padStart(7, "0"); }
+  visitorEl.textContent = pad7(visitorCount);
+  setInterval(function () {
+    visitorCount += Math.floor(Math.random() * 3);
+    visitorEl.textContent = pad7(visitorCount);
+  }, 4000);
+
+  /* ============================================================
+     今日运势
+     ============================================================ */
+  var FORTUNES = [
+    ["★★★★★", "今日大吉，适合一口气做完所有事。"],
+    ["★★★★☆", "适合做点小事，别太勉强自己。"],
+    ["★★★☆☆", "平平淡淡才是真，先喝杯水吧。"],
+    ["★★★★☆", "学习运不错，趁现在多写两行。"],
+    ["★★★☆☆", "娱乐运在线，但别停不下来哦。"],
+    ["★★★★★", "今天抽到什么就做什么，别有负担。"],
+    ["★★☆☆☆", "有点犯困，先眯一会儿再决定。"],
+    ["★★★★☆", "适合整理房间，顺便整理心情。"]
+  ];
+
+  var f = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+  $("fortune-stars").textContent = f[0];
+  $("fortune-text").textContent = f[1];
+
+  /* ============================================================
+     全局键盘
+     ============================================================ */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (modalMask.classList.contains("show")) closeModal();
+      if (bodyMask.classList.contains("show")) bodySkipBtn.click();
+      return;
+    }
+
+    if (e.code === "Space" &&
+        document.activeElement === document.body &&
+        !modalMask.classList.contains("show") &&
+        !bodyMask.classList.contains("show")) {
+      e.preventDefault();
+      doRoll();
+    }
+  });
+
+  /* ============================================================
+     初始化
+     ============================================================ */
+  updateRatioUI();
+  updateChanceUI();
+  initStickers();
+
+})();
+</script>
+
+</body>
+</html>
