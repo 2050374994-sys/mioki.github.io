@@ -27,11 +27,9 @@
     font:13px "Courier New","Microsoft YaHei",monospace;
     color:var(--ink);
     background-color:#f5dde8;
-    background-image:
-      radial-gradient(circle at 12% 18%, rgba(255,255,255,.55) 0 5px, transparent 6px),
-      radial-gradient(circle at 82% 42%, rgba(255,255,255,.45) 0 4px, transparent 5px),
-      radial-gradient(circle at 38% 76%, rgba(255,255,255,.5) 0 5px, transparent 6px),
-      repeating-linear-gradient(45deg, rgba(217,137,168,.08) 0 14px, rgba(255,255,255,.10) 14px 28px);
+    background-image:url('https://2050374994-sys.github.io/mioki.github.io/images/IMG_5828.png');
+    background-size:auto;
+    background-repeat:repeat;
     min-height:100vh;
   }
 
@@ -46,17 +44,17 @@
   .shell{
     max-width:1080px;
     margin:0 auto;
-    background:var(--cream);
-    border:3px double var(--rose-dark);
+    background:#fffaf5;
+    border:3px double #b87a90;
     box-shadow:6px 6px 0 rgba(160,100,120,.18);
   }
 
   .topbar{
     height:36px;
     padding:6px 11px;
-    background:var(--rose);
+    background:#d989a8;
     color:#fff;
-    border-bottom:2px solid var(--rose-dark);
+    border-bottom:2px solid #b87a90;
     font-weight:bold;
     font-size:12px;
     letter-spacing:1px;
@@ -67,11 +65,11 @@
   .topbar .win-btns{letter-spacing:4px;cursor:pointer}
   .topbar .win-btns a{color:#fff;text-decoration:none;cursor:pointer}
 
-  /* ============ 横幅 ============ */
+  /* ============ 横幅（最初版，无花边） ============ */
   .hero{
     margin:10px;
     padding:18px 28px 20px;
-    border:2px dashed var(--rose-line);
+    border:2px dashed #e0a8bc;
     background:linear-gradient(135deg,#f9dce8,#f5d0de 55%,#fbe4ee);
     position:relative;
     overflow:hidden;
@@ -88,27 +86,27 @@
     font:50px Georgia,"Times New Roman",serif;
     letter-spacing:10px;
     color:#fff;
-    text-shadow:4px 4px 0 var(--rose);
+    text-shadow:4px 4px 0 #d989a8;
   }
   .hero .tag{
     display:inline-block;
-    background:var(--cream);
-    border:1px solid var(--rose-line);
+    background:#fffaf5;
+    border:1px solid #e0a8bc;
     padding:3px 12px;
     margin-top:12px;
     font-size:12px;
-    color:var(--rose-mid);
+    color:#c48aa0;
   }
 
   /* ============ 状态栏 ============ */
   .status{
     margin:0 10px 10px;
     padding:6px 9px;
-    background:var(--rose-pale);
-    border:1px dotted var(--rose-line);
+    background:#fce8f0;
+    border:1px dotted #e0a8bc;
     text-align:center;
     font-size:12px;
-    color:var(--ink-soft);
+    color:#b895a5;
     letter-spacing:1px;
     white-space:nowrap;
     overflow:hidden;
@@ -129,7 +127,7 @@
 
   /* ============ 面板 ============ */
   .panel{
-    background:var(--cream);
+    background:#fffaf5;
     border:2px solid #c995a8;
     box-shadow:4px 4px 0 rgba(170,110,130,.12), inset 1px 1px 0 #fff;
     margin-bottom:10px;
@@ -137,33 +135,38 @@
   .panel:last-child{margin-bottom:0}
 
   .panel-title{
-    background:var(--rose);
+    background:#d989a8;
     color:#fff;
     padding:5px 8px;
     font-weight:bold;
     font-size:12px;
     letter-spacing:1px;
-    border-bottom:1px solid var(--rose-dark);
+    border-bottom:2px solid #b87a90;
     display:flex;
     justify-content:space-between;
     align-items:center;
   }
   .panel-title .t2{letter-spacing:2px;font-size:11px;opacity:.9}
 
-  .panel-body{padding:10px}
+  .panel-body{
+    padding:10px;
+    background-image:url('https://2050374994-sys.github.io/mioki.github.io/images/back.png');
+    background-size:auto;
+    background-repeat:repeat;
+  }
 
-  .tiny{font-size:11px;color:var(--ink-soft);text-align:center;margin-top:5px;letter-spacing:1px}
+  .tiny{font-size:11px;color:#b895a5;text-align:center;margin-top:5px;letter-spacing:1px}
 
   /* ============ 导航 ============ */
   .nav a{
     display:block;
     padding:5px 9px;
     border-bottom:1px dotted #e0c4d0;
-    color:var(--rose-mid);
+    color:#c48aa0;
     text-decoration:underline;
   }
   .nav a:last-child{border-bottom:0}
-  .nav a:hover{background:var(--rose-bg);text-decoration:underline}
+  .nav a:hover{background:#f9dce8;text-decoration:underline}
 
   /* ============ 今日心情 ============ */
   .mood-row{
@@ -226,7 +229,7 @@
     cursor:default;
   }
 
-  /* 拖出来的浮动贴纸：absolute，贴在页面上，随页面滚动 */
+  /* 拖出来的浮动贴纸 */
   .sticker-float{
     position:absolute;
     z-index:99999;
@@ -241,13 +244,13 @@
     transform:scale(1.1);
   }
 
-  /* ============ 比例滑杆 ============ */
+  /* ============ 比例滑杆（无粉色底色） ============ */
   .ratio-wrap{
     margin-bottom:14px;
     text-align:center;
     padding:8px 4px;
-    background:var(--rose-pale);
-    border:1px dotted var(--rose-line);
+    background:transparent;
+    border:none;
   }
 
   .ratio-row{
@@ -256,7 +259,7 @@
     justify-content:center;
     gap:10px;
     font-size:12px;
-    color:var(--ink-soft);
+    color:#b895a5;
   }
 
   .ratio-slider{
@@ -265,23 +268,23 @@
     width:190px;
     height:6px;
     background:#f5dde8;
-    border:1px inset var(--rose-line);
+    border:1px inset #e0a8bc;
     outline:none;
     cursor:pointer;
-    direction: rtl; /* 反转：左学习多，右娱乐多 */
+    direction: rtl;
   }
   .ratio-slider::-webkit-slider-thumb{
     -webkit-appearance:none;
     width:14px;
     height:14px;
-    background:var(--rose);
+    background:#d989a8;
     border:2px outset #f0c8d8;
     cursor:pointer;
   }
   .ratio-slider::-moz-range-thumb{
     width:14px;
     height:14px;
-    background:var(--rose);
+    background:#d989a8;
     border:2px outset #f0c8d8;
     cursor:pointer;
     border-radius:0;
@@ -289,7 +292,7 @@
   .ratio-slider::-moz-range-track{
     background:#f5dde8;
     height:6px;
-    border:1px inset var(--rose-line);
+    border:1px inset #e0a8bc;
   }
 
   .ratio-label{
@@ -297,13 +300,14 @@
     font-size:12px;
     font-weight:bold;
     letter-spacing:2px;
-    color:var(--rose-mid);
+    color:#c48aa0;
   }
 
-  /* ============ 主舞台 ============ */
+  /* ============ 主舞台（花边框，参考 TIMELINE） ============ */
   .stage{
-    border:2px dashed var(--rose-line);
-    background:repeating-linear-gradient(-45deg,#fce8f0 0 12px,#fffaf5 12px 24px);
+    border:10px solid #fff;
+    border-image:url('https://2050374994-sys.github.io/mioki.github.io/images/IMG_5478.png') 8 fill round;
+    border-radius:8px;
     padding:20px 14px;
     text-align:center;
     min-height:180px;
@@ -312,6 +316,7 @@
     align-items:center;
     justify-content:center;
     gap:8px;
+    background:rgba(255,250,252,.65);
   }
 
   .res-icon{
@@ -322,7 +327,7 @@
   .res-text{
     font-family:Georgia,"Times New Roman",serif;
     font-size:24px;
-    color:var(--rose);
+    color:#c48aa0;
     text-shadow:1px 1px 0 #fff, 2px 2px 0 #f5dde8;
     letter-spacing:1px;
     min-height:32px;
@@ -335,9 +340,9 @@
     font-weight:bold;
     letter-spacing:3px;
     padding:2px 12px;
-    border:1px solid var(--rose-line);
-    background:var(--cream);
-    color:var(--rose-mid);
+    border:1px solid #e0a8bc;
+    background:#fffaf5;
+    color:#c48aa0;
     visibility:hidden;
   }
   .res-tag.study{background:#e8f4f0;color:#5a8a78;border-color:#a8ccbe}
@@ -352,7 +357,7 @@
     font-weight:bold;
     letter-spacing:1px;
     color:#fff;
-    background:var(--rose);
+    background:#d989a8;
     border:2px outset #f0c8d8;
     text-decoration:none;
     cursor:pointer;
@@ -388,22 +393,20 @@
     font-weight:bold;
     letter-spacing:2px;
     padding:10px 26px;
-    color:#fff;
-    background:linear-gradient(#e8a8c0,var(--rose));
-    border:2px outset #f0c8d8;
-    box-shadow:3px 3px 0 rgba(160,100,120,.2);
+    color:#8a5a6e;
+    background:#fce8f0;
+    border:2px outset #e0c4d0;
     cursor:pointer;
     user-select:none;
   }
-  .btn:hover:not(:disabled){background:linear-gradient(#f0b8cc,#e09ab4)}
-  .btn:active:not(:disabled){border-style:inset;transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(160,100,120,.2)}
+  .btn:hover:not(:disabled){background:#f9dce8}
+  .btn:active:not(:disabled){border-style:inset}
   .btn:disabled{
     cursor:not-allowed;
     opacity:.55;
     background:#e6d6de;
     color:#fffaf5;
     border-color:#f0e0e8;
-    box-shadow:none;
   }
 
   .btn-sub{
@@ -412,12 +415,12 @@
     font-weight:bold;
     letter-spacing:1px;
     padding:5px 14px;
-    color:var(--ink);
-    background:var(--rose-pale);
+    color:#8a5a6e;
+    background:#fce8f0;
     border:2px outset #e0c4d0;
     cursor:pointer;
   }
-  .btn-sub:hover{background:var(--rose-bg)}
+  .btn-sub:hover{background:#f9dce8}
   .btn-sub:active{border-style:inset}
 
   .roll-row{
@@ -437,10 +440,10 @@
     text-align:center;
     font-size:12px;
     letter-spacing:1px;
-    color:var(--ink-soft);
+    color:#b895a5;
   }
   .chances b{
-    color:var(--rose);
+    color:#d989a8;
     font-size:15px;
     letter-spacing:0;
   }
@@ -462,15 +465,15 @@
   }
   .hist li:last-child{border-bottom:0}
   .hi-icon{font-size:14px}
-  .hi-text{flex:1;color:var(--ink)}
+  .hi-text{flex:1;color:#8a5a6e}
   .hi-tag{
     font-size:10px;
     padding:0 5px;
-    border:1px solid var(--rose-line);
-    background:var(--cream);
-    color:var(--rose-mid);
+    border:1px solid #e0a8bc;
+    background:#fffaf5;
+    color:#c48aa0;
   }
-  .hist-empty{color:var(--ink-soft);font-size:12px;text-align:center;padding:6px 0;border-bottom:0!important}
+  .hist-empty{color:#b895a5;font-size:12px;text-align:center;padding:6px 0;border-bottom:0!important}
 
   /* ============ 右栏组件 ============ */
   .clock{
@@ -489,7 +492,7 @@
   .fortune{
     font-size:12px;
     text-align:center;
-    color:var(--ink);
+    color:#8a5a6e;
     line-height:1.8;
   }
   .fortune .stars{
@@ -501,14 +504,14 @@
   .construction{
     text-align:center;
     font-size:11px;
-    color:var(--rose-mid);
+    color:#c48aa0;
     background:repeating-linear-gradient(45deg,#f9dce8 0 10px,#fce8f0 10px 20px);
-    border:2px solid var(--rose-line);
+    border:2px solid #e0a8bc;
     padding:3px;
   }
   .construction span{
     display:block;
-    background:var(--cream);
+    background:#fffaf5;
     padding:6px 4px;
     letter-spacing:1px;
   }
@@ -519,8 +522,8 @@
     padding:0;
     list-style:none;
   }
-  .mini-list li{padding:3px 0;color:var(--ink)}
-  .mini-list li::before{content:"♡ ";color:var(--rose)}
+  .mini-list li{padding:3px 0;color:#8a5a6e}
+  .mini-list li::before{content:"♡ ";color:#d989a8}
 
   /* ============ 页脚 ============ */
   .footer{
@@ -528,20 +531,23 @@
     padding:12px;
     text-align:center;
     font-size:12px;
-    color:var(--ink);
-    background:var(--rose-pale);
-    border-top:3px double var(--rose-line);
-    border-bottom:3px double var(--rose-line);
+    color:#8a5a6e;
+    background:#fce8f0;
+    border-top:3px double #e0a8bc;
+    border-bottom:3px double #e0a8bc;
     line-height:1.9;
     letter-spacing:1px;
+    background-image:url('https://2050374994-sys.github.io/mioki.github.io/images/IMG_6149.jpeg');
+    background-size:cover;
+    background-position:center;
   }
   .footer .hearts{
     font-size:13px;
     letter-spacing:5px;
-    color:var(--rose);
+    color:#d989a8;
   }
 
-  /* ============ 弹窗 ============ */
+  /* ============ 弹窗（参考 PROFILE） ============ */
   .modal-mask{
     position:fixed;
     inset:0;
@@ -556,20 +562,20 @@
 
   .modal{
     width:min(380px,100%);
-    background:var(--cream);
-    border:3px double var(--rose-dark);
-    box-shadow:8px 8px 0 rgba(60,30,40,.2);
+    background:#fffaf5;
+    border:2px solid #c995a8;
+    box-shadow:4px 4px 0 rgba(170,110,130,.12), inset 1px 1px 0 #fff;
     animation:popit .28s ease-out;
   }
 
   .modal-title{
-    background:var(--rose);
+    background:#d989a8;
     color:#fff;
-    padding:7px 9px;
+    padding:5px 8px;
     font-weight:bold;
     font-size:12px;
     letter-spacing:1px;
-    border-bottom:1px solid var(--rose-dark);
+    border-bottom:2px solid #b87a90;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -583,23 +589,35 @@
   .modal-title .close:hover{color:#fff200}
 
   .modal-body{
-    padding:20px 18px 8px;
-    text-align:center;
-    font-size:13px;
-    line-height:1.9;
+    padding:10px;
+    background-image:url('https://2050374994-sys.github.io/mioki.github.io/images/IMG_6149.jpeg');
+    background-size:cover;
+    background-position:center;
+    position:relative;
+    overflow:hidden;
   }
+  .modal-body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(255,250,252,.85);
+    pointer-events:none;
+  }
+  .modal-body > *{position:relative;z-index:1}
 
   .modal-body .q{
     font:16px Georgia,serif;
-    color:var(--rose);
+    color:#d989a8;
     margin-bottom:8px;
     letter-spacing:1px;
+    text-align:center;
   }
   .modal-body .sub{
     font-size:12px;
-    color:var(--ink-soft);
+    color:#b895a5;
+    text-align:center;
   }
-  .modal-body .sub b{color:var(--rose)}
+  .modal-body .sub b{color:#d989a8}
 
   .modal-foot{
     padding:12px 18px 18px;
@@ -608,6 +626,7 @@
     gap:10px;
     justify-content:center;
     flex-wrap:wrap;
+    background:rgba(255,250,252,.9);
   }
   .modal-foot .btn{font-size:13px;padding:8px 22px}
 
@@ -615,14 +634,14 @@
   .modal.wide .modal-body{text-align:left;padding:14px}
   .modal.wide .modal-foot{
     background:repeating-linear-gradient(45deg,#fce8f0 0 10px,#f9dce8 10px 20px);
-    border-top:2px solid var(--rose-line);
+    border-top:2px solid #e0a8bc;
   }
 
   /* ============ 人体部位弹窗 ============ */
   .body-part-display{
     font-family:Georgia,serif;
     font-size:28px;
-    color:var(--rose);
+    color:#d989a8;
     min-height:48px;
     display:flex;
     align-items:center;
@@ -636,13 +655,14 @@
     display:none;
     margin-top:8px;
     font-size:12px;
-    color:var(--rose);
+    color:#d989a8;
     text-decoration:underline;
     cursor:pointer;
     font-family:"Courier New",monospace;
+    text-align:center;
   }
-  .body-link.show{display:inline-block}
-  .body-link:hover{color:var(--rose-dark)}
+  .body-link.show{display:block}
+  .body-link:hover{color:#b87a90}
 
   /* ============ 清单编辑 ============ */
   .lists{
@@ -655,14 +675,14 @@
   }
 
   .list-card{
-    border:2px dotted var(--rose-dark);
+    border:2px dotted #b87a90;
     background:#fffaf8;
     padding:10px;
   }
   .list-card h3{
     margin:0 0 8px;
     text-align:center;
-    color:var(--rose-dark);
+    color:#b87a90;
     font-size:14px;
     letter-spacing:1px;
     font-weight:bold;
@@ -682,21 +702,21 @@
     margin-bottom:6px;
     padding:4px 8px;
     font-size:12px;
-    color:var(--ink);
+    color:#8a5a6e;
     background:#fff;
-    border:1px solid var(--rose-line);
+    border:1px solid #e0a8bc;
   }
   .list-card li.empty{
     justify-content:center;
     font-size:12px;
-    color:var(--ink-soft);
+    color:#b895a5;
     border-style:dashed;
   }
   .list-card li .del{
     flex-shrink:0;
     cursor:pointer;
     font-weight:bold;
-    color:var(--rose);
+    color:#d989a8;
   }
   .list-card li .del:hover{color:#c0607a}
 
@@ -711,16 +731,16 @@
     padding:5px 8px;
     font-family:inherit;
     font-size:12px;
-    color:var(--ink);
+    color:#8a5a6e;
     background:#fff;
-    border:1px solid var(--rose-line);
+    border:1px solid #e0a8bc;
   }
   .add-row button{
     padding:4px 12px;
     font-family:inherit;
     font-size:14px;
     color:#fff;
-    background:var(--rose);
+    background:#d989a8;
     border:2px outset #f0c8d8;
     cursor:pointer;
   }
@@ -748,7 +768,7 @@
     <span class="win-btns">— □ <a href="https://2050374994-sys.github.io/mioki.github.io/index.html">×</a></span>
   </div>
 
-  <!-- ============ 横幅 ============ -->
+  <!-- ============ 横幅（最初版，无花边） ============ -->
   <div class="hero">
     <marquee class="hero-marquee" scrollamount="2" behavior="scroll">
       ✦ 欢迎来到草草的决定器 ✦ 本站最后更新：2026.08.27 ✦ 决定不了的时候，就交给骰子吧 ✦ 随便逛逛，不用着急 ✦
@@ -759,6 +779,7 @@
 
   <!-- ============ 状态栏 ============ -->
   <div class="status">
+    <img src="https://2050374994-sys.github.io/mioki.github.io/images/IMG_2766.gif" style="height:18px;vertical-align:middle;margin-right:6px;">
     ✦ 一个帮你决定接下来做什么的小工具 ✦ 学习累了就玩一会儿，玩久了记得回来看看书 ✦
   </div>
 
@@ -770,15 +791,20 @@
 
       <div class="panel">
         <div class="panel-title"><span>🧭 站内导航</span><span class="t2">MENU</span></div>
-        <div class="nav">
-          <a href="https://2050374994-sys.github.io/mioki.github.io/index.html">草草的窝</a>
-          <a href="https://miokiiii.atabook.org/" target="_blank" rel="noopener">留言板</a>
+        <div class="panel-body">
+          <div class="nav">
+            <a href="https://2050374994-sys.github.io/mioki.github.io/index.html">草草的窝</a>
+            <a href="https://miokiiii.atabook.org/" target="_blank" rel="noopener">留言板</a>
+          </div>
         </div>
       </div>
 
       <!-- 今日心情 -->
       <div class="panel">
-        <div class="panel-title"><span>🌷 今日心情</span><span class="t2">MOOD</span></div>
+        <div class="panel-title">
+          <span>🌷 今日心情 <img src="https://2050374994-sys.github.io/mioki.github.io/images/pinkstar.gif" style="height:14px;vertical-align:middle;"></span>
+          <span class="t2">MOOD</span>
+        </div>
         <div class="panel-body">
           <div class="mood-row" id="moodRow">
             <span data-mood="😆">😆</span>
@@ -823,10 +849,13 @@
     <main class="col-center">
 
       <div class="panel">
-        <div class="panel-title"><span>🎲 命运决定区</span><span class="t2">FORTUNE</span></div>
+        <div class="panel-title">
+          <span>🎲 命运决定区 <img src="https://2050374994-sys.github.io/mioki.github.io/images/menuicon.gif" style="height:14px;vertical-align:middle;"></span>
+          <span class="t2">FORTUNE</span>
+        </div>
         <div class="panel-body">
 
-          <!-- 学习 / 娱乐比例滑杆（左边学习多，右边娱乐多） -->
+          <!-- 学习 / 娱乐比例滑杆（无粉色底色） -->
           <div class="ratio-wrap">
             <div class="ratio-row">
               <span>学习</span>
@@ -836,6 +865,7 @@
             <div class="ratio-label" id="ratioLabel">50 : 50</div>
           </div>
 
+          <!-- 抽选结果展示（花边框，参考 TIMELINE） -->
           <div class="stage" id="slot">
             <div class="res-icon" id="res-icon">🎲</div>
             <div class="res-text" id="res-text">点击下面的按钮开始</div>
@@ -860,7 +890,10 @@
       </div>
 
       <div class="panel">
-        <div class="panel-title"><span>📜 最近抽到的</span><span class="t2">HISTORY</span></div>
+        <div class="panel-title">
+          <span>📜 最近抽到的 <img src="https://2050374994-sys.github.io/mioki.github.io/images/cake.gif" style="height:14px;vertical-align:middle;"></span>
+          <span class="t2">HISTORY</span>
+        </div>
         <div class="panel-body">
           <ul class="hist" id="history">
             <li class="hist-empty">还没有记录，快去抽一发吧～</li>
@@ -921,10 +954,13 @@
 
   <!-- ============ 页脚 ============ -->
   <div class="footer">
-    <div class="hearts">♡ ♡ ♡ ♡ ♡</div>
-    <div>本页面由 <b>草草</b> 用爱发电制作 · 未经许可请勿转载</div>
-    <div>Copyright © 1998 - 2026 草草的决定器 · All Rights Reserved</div>
-    <div class="hearts">♡ ♡ ♡ ♡ ♡</div>
+    <img src="https://2050374994-sys.github.io/mioki.github.io/images/wing1.gif" style="height:22px;vertical-align:middle;" alt="wing">
+    <span style="background:rgba(255,250,252,.8);padding:4px 14px;border-radius:15px;font-weight:bold;font-size:12px;">made with love by 草草</span>
+    <span>|</span>
+    <span>Copyright © 1998 - 2026 草草的决定器</span>
+    <span>|</span>
+    <img src="https://2050374994-sys.github.io/mioki.github.io/images/wing2.gif" style="height:22px;vertical-align:middle;" alt="wing">
+    <div class="hearts" style="margin-top:6px;">♡ ♡ ♡ ♡ ♡</div>
   </div>
 
 </div>
@@ -1091,7 +1127,7 @@
   }
 
   /* ============================================================
-     比例滑杆（左边学习多，右边娱乐多；点击中间恢复50:50）
+     比例滑杆
      ============================================================ */
   function updateRatioUI() {
     ratioLabel.textContent = state.ratio + " : " + (100 - state.ratio);
@@ -1384,7 +1420,7 @@
   }
 
   /* ============================================================
-     贴纸墙拖拽（贴在页面上，随页面滚动，放下后仍可拖动）
+     贴纸墙拖拽
      ============================================================ */
   var stickerWall = $("stickerWall");
 
