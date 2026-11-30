@@ -102,6 +102,38 @@ a,button,.photo,.entry,.secret,.close-btn,[onclick],input[type="range"],select,.
 <!-- 开屏 -->
 <div id="splash">
   <div id="fallContainer" style="position:fixed;inset:0;pointer-events:none;z-index:1;"></div>
+
+  <!-- 开屏页悬浮窗：跳转到今天干什么 -->
+  <div id="splashMessage" style="
+    position:fixed;
+    top:80px;
+    right:20px;
+    z-index:10000;
+    width:160px;
+    background:#fffaf5;
+    border:3px double #d989a8;
+    box-shadow:4px 4px 0 rgba(180,110,130,.15);
+    user-select:none;
+  ">
+    <div id="splashMessageHandle" style="
+      background:#d989a8;
+      color:#fff;
+      padding:4px 8px;
+      font-size:11px;
+      font-weight:bold;
+      letter-spacing:1px;
+      cursor:move;
+    ">
+      MESSAGE
+      <span style="float:right;cursor:pointer;" onclick="document.getElementById('splashMessage').style.display='none'">×</span>
+    </div>
+    <div style="padding:12px;text-align:center;font-size:12px;color:#8a5a6e;cursor:pointer;"
+         onclick="window.location.href='https://2050374994-sys.github.io/mioki.github.io/decision.html'">
+      今天干什么？<br>
+      <span style="font-size:11px;color:#b895a5;">点我跳转 ✦</span>
+    </div>
+  </div>
+
   <div style="width:800px;height:450px;background:#fffaf5;border:3px double #b87a90;box-shadow:8px 8px 0 rgba(160,100,120,.18);display:flex;flex-direction:column;position:relative;z-index:2;">
     <div style="background:#d989a8;color:#fff;padding:8px 10px;font-weight:bold;border-bottom:2px solid #b87a90;">
       MIOKI // PRIVATE DESKTOP
@@ -270,7 +302,6 @@ a,button,.photo,.entry,.secret,.close-btn,[onclick],input[type="range"],select,.
         </div>
       </div>
     </div>
-    <!-- 底部花边已删除 -->
   </div>
 </div>
 <div class="window" style="background-image:url('https://2050374994-sys.github.io/mioki.github.io/images/back.png');background-size:auto;background-repeat:repeat;">
@@ -367,7 +398,6 @@ a,button,.photo,.entry,.secret,.close-btn,[onclick],input[type="range"],select,.
 <section class="window long-diary" id="longDiary" style="margin-top:-1px;">
   <div class="window-title">MY DIARY<span>DIARY</span></div>
   <div class="window-body" style="padding:0;overflow:hidden;background-image:url('https://2050374994-sys.github.io/mioki.github.io/images/IMG_2863.jpeg');background-size:cover;background-position:center;position:relative;">
-    <!-- 粉色柔光叠加层 -->
     <div style="position:absolute;inset:0;background:rgba(255,240,245,0.3);pointer-events:none;"></div>
     <img src="https://2050374994-sys.github.io/mioki.github.io/images/top-lace.png" style="width:100%;display:block;position:relative;z-index:1;">
     <div style="padding:14px 18px;position:relative;z-index:1;">
@@ -650,11 +680,44 @@ function changeDragText(){
 function closeDragBox(){
   $('dragBox').style.display = 'none';
 }
+
+/* ===== 开屏悬浮窗拖拽 ===== */
+function initSplashMessageDrag(){
+  var box = document.getElementById('splashMessage');
+  var handle = document.getElementById('splashMessageHandle');
+  if(!box || !handle) return;
+
+  var dragging = false;
+  var offsetX = 0, offsetY = 0;
+
+  handle.addEventListener('mousedown', function(e){
+    // 点关闭按钮时不拖拽
+    if(e.target.tagName === 'SPAN') return;
+    dragging = true;
+    var rect = box.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', function(e){
+    if(!dragging) return;
+    box.style.left = (e.clientX - offsetX) + 'px';
+    box.style.top = (e.clientY - offsetY) + 'px';
+    box.style.right = 'auto';
+  });
+
+  document.addEventListener('mouseup', function(){
+    dragging = false;
+  });
+}
+
 document.addEventListener('DOMContentLoaded',function(){
   updateSplashTime();setInterval(updateSplashTime,1000);
   typeEffect();
   setTimeout(typeEffectHero, 600);
   initDrag();
+  initSplashMessageDrag();
   renderCalendar();
   var symbols=['✦','♡','❀'];var colors=['#d989a8','#e0a8bc','#f0c8d8'];var container=$('fallContainer');var count=10;
   for(var i=0;i<count;i++){
